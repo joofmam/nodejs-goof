@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nodejs-goof-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nodejs-goof
+  template:
+    metadata:
+      labels:
+        app: nodejs-goof
+    spec:
+      containers:
+      - name: nodejs-goof
+        image: nodejs-goof:latest
+        ports:
+        - containerPort: 3000
+        securityContext:
+          privileged: true  
+          runAsUser: 0      
